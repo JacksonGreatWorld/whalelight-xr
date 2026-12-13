@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="webxr" content="immersive-vr">
+<meta name="theme-color" content="#042534">
+<meta name="description" content="五盏灯，一段归途。在海底记住灯序，送座头鲸回到深蓝。">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'none'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>鲸灯引航 · Whale Light</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2309364c'/%3E%3Cpath fill='%23fbd584' d='M16 27Q14 12 2 8Q9 5 16 11Q23 5 30 8Q18 12 16 27Z'/%3E%3C/svg%3E">
+<script type="module" src="./game.js"></script>
+</head>
+<body>
+<main id="app">
+<canvas id="sea" aria-label="海底航道，五盏灯从左至右编号为一到五"></canvas>
+<div id="shade"></div>
+<header>
+  <div id="brand"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M24 36C23 23 16 18 7 14L1 6Q14 3 24 13Q34 3 47 6L41 14C32 18 25 23 24 36Z" fill="currentColor"/><path d="M5 26q10-5 16 1M27 27q6-6 16-1" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span>WHALE LIGHT</span></div>
+  <div class="controls">
+    <button id="sound" title="音效" aria-label="音效" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-5v16l-5-5H4zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+    <button id="pause" hidden>暂停</button>
+    <button id="vr" disabled><svg viewBox="0 0 24 24"><path d="M4 6h16q2 0 2 2v8q0 2-2 2h-4l-4-4-4 4H4q-2 0-2-2V8q0-2 2-2zM6 11h1M17 11h1"/></svg><span>进入 VR</span></button>
+  </div>
+</header>
+<section id="panel">
+  <div id="eyebrow">海底记忆挑战　/　05 航段</div>
+  <h1 id="headline">鲸灯引航</h1>
+  <p id="explain">记住金光亮起的顺序，再依次点灯，护送鲸鱼归海。</p>
+  <div class="row"><button id="start" class="main" disabled>正在潜入…</button><button id="restart" hidden>重新开始</button></div>
+  <p id="record">本机最佳 <b id="best">0</b></p>
+</section>
+<section id="round" hidden>
+  <div id="score"><span id="leg"></span><span id="points"></span><span id="lives"></span></div>
+  <b id="clue" aria-live="polite"></b><div id="dots"></div>
+</section>
+<div id="markers"></div>
+<footer>
+ <div id="keys">鼠标点灯　·　数字键 1–5　·　支持触屏</div>
+ <button id="review" hidden>重看灯序　R</button>
+ <button id="photo">保存海报</button>
+</footer>
+<div id="note" role="status"></div>
+<noscript>需要启用 JavaScript 和 WebGL 2 才能进入海底。</noscript>
+</main>
+</body></html>
